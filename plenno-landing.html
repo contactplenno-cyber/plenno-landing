@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plenno — La plateforme événementielle tout-en-un</title>
+<meta name="description" content="Planifiez, coordonnez et vivez pleinement vos événements. Mariages, galas, conférences, anniversaires — Plenno centralise tout en un seul endroit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Serif+Display:ital@0;1&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --iv:#FAF8F5;--cr:#F3EFE8;--wm:#EDE7DC;
+  --tr:#B87057;--tl:#C8866E;--tb:#B8705715;
+  --sg:#7A9E7E;--pu:#9B7EC8;--bv:#7A96C4;
+  --ink:#2C2520;--is:#5C4F47;--im:#9A8E87;
+  --wh:#FFFFFF;--gn:#6BAE7F;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--iv);
+  color:var(--ink);
+  font-family:'Lato',sans-serif;
+  font-weight:400;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--tb);color:var(--tr)}
+
+/* ── Typography ── */
+.pf{font-family:'Playfair Display',serif}
+.dm{font-family:'DM Serif Display',serif;font-style:italic}
+
+/* ── Animations ── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(22px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes float{
+  0%,100%{transform:translateY(0) rotate(-1deg)}
+  50%{transform:translateY(-10px) rotate(1deg)}
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1);opacity:.7}
+  50%{transform:scale(1.05);opacity:1}
+}
+@keyframes shimmer{
+  0%{background-position:-200% center}
+  100%{background-position:200% center}
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ticker{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+
+.reveal{
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+
+/* ── Layout ── */
+.container{max-width:1080px;margin:0 auto;padding:0 24px}
+.container-sm{max-width:680px;margin:0 auto;padding:0 24px}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:16px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(250,248,245,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(196,168,130,.25);
+  transition:all .3s;
+}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--tr),var(--tl));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:17px;
+  color:#fff;font-weight:700;
+  box-shadow:0 4px 14px rgba(184,112,87,.4);
+}
+.nav-name{
+  font-family:'Playfair Display',serif;
+  font-size:20px;font-weight:600;color:var(--ink);
+}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-link{
+  font-size:13px;color:var(--im);text-decoration:none;
+  font-weight:400;transition:color .2s;
+}
+.nav-link:hover{color:var(--tr)}
+.nav-cta{
+  background:var(--tr);color:#fff;
+  padding:9px 22px;border-radius:8px;
+  font-size:13px;font-weight:700;text-decoration:none;
+  transition:all .2s;
+  box-shadow:0 2px 8px rgba(184,112,87,.3);
+}
+.nav-cta:hover{background:var(--tl);transform:translateY(-1px);box-shadow:0 4px 14px rgba(184,112,87,.4)}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding-top:80px;
+  position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 70% 60% at 20% 50%,rgba(184,112,87,.07) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 30%,rgba(212,160,160,.1) 0%,transparent 50%),
+    radial-gradient(ellipse 60% 50% at 60% 80%,rgba(122,158,126,.07) 0%,transparent 55%);
+}
+/* Decorative floral circles */
+.hero-orb{
+  position:absolute;border-radius:50%;pointer-events:none;
+}
+.hero-orb-1{
+  width:480px;height:480px;
+  top:-80px;right:-120px;
+  background:radial-gradient(circle,rgba(212,160,160,.15),transparent 70%);
+  animation:pulse 6s ease-in-out infinite;
+}
+.hero-orb-2{
+  width:320px;height:320px;
+  bottom:-60px;left:-80px;
+  background:radial-gradient(circle,rgba(196,168,130,.12),transparent 70%);
+  animation:pulse 8s ease-in-out infinite reverse;
+}
+.hero-content{
+  position:relative;z-index:1;
+  max-width:740px;
+  animation:fadeUp .8s cubic-bezier(.16,1,.3,1) both;
+}
+.hero-label{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(184,112,87,.1);
+  border:1px solid rgba(184,112,87,.25);
+  padding:5px 14px;border-radius:20px;
+  margin-bottom:22px;
+}
+.hero-label-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--tr);
+  animation:pulse 2s infinite;
+}
+.hero-label-text{
+  font-size:11px;font-weight:700;color:var(--tr);
+  letter-spacing:.08em;text-transform:uppercase;
+}
+.hero-title{
+  font-family:'DM Serif Display',serif;
+  font-style:italic;
+  font-size:clamp(42px,7vw,72px);
+  color:var(--ink);
+  line-height:1.05;
+  margin-bottom:18px;
+}
+.hero-title span{color:var(--tr)}
+.hero-sub{
+  font-size:17px;color:var(--is);
+  line-height:1.75;
+  max-width:520px;
+  margin-bottom:36px;
+  font-weight:300;
+}
+.hero-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:48px}
+.btn-primary{
+  background:var(--tr);color:#fff;
+  padding:14px 32px;border-radius:10px;
+  font-size:14px;font-weight:700;
+  text-decoration:none;
+  transition:all .2s;
+  box-shadow:0 4px 18px rgba(184,112,87,.35);
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-primary:hover{
+  background:var(--tl);
+  transform:translateY(-2px);
+  box-shadow:0 8px 28px rgba(184,112,87,.45);
+}
+.btn-secondary{
+  color:var(--is);font-size:14px;font-weight:600;
+  text-decoration:none;
+  display:inline-flex;align-items:center;gap:6px;
+  transition:color .2s;
+}
+.btn-secondary:hover{color:var(--tr)}
+.btn-secondary::after{content:"→";transition:transform .2s}
+.btn-secondary:hover::after{transform:translateX(4px)}
+.hero-social-proof{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+}
+.hero-avatars{display:flex}
+.hero-avatar{
+  width:32px;height:32px;border-radius:50%;
+  border:2px solid var(--iv);
+  background:linear-gradient(135deg,var(--tr),var(--tl));
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;color:#fff;
+  margin-left:-8px;
+}
+.hero-avatar:first-child{margin-left:0}
+.hero-social-text{font-size:12px;color:var(--im)}
+.hero-social-text strong{color:var(--ink)}
+/* Hero visual cards */
+.hero-visual{
+  position:absolute;right:-20px;top:50%;
+  transform:translateY(-50%);
+  width:420px;
+  display:flex;flex-direction:column;gap:14px;
+  opacity:0;
+  animation:fadeIn .8s .5s both;
+}
+.hero-card{
+  background:#fff;
+  border:1px solid var(--cr);
+  border-radius:14px;
+  padding:16px;
+  box-shadow:0 4px 24px rgba(44,37,32,.08);
+}
+.hero-card-1{animation:float 5s ease-in-out infinite}
+.hero-card-2{animation:float 5s ease-in-out 1.5s infinite}
+.hero-card-3{animation:float 5s ease-in-out 3s infinite}
+
+/* ── TICKER ── */
+.ticker{
+  background:var(--tr);
+  padding:10px 0;overflow:hidden;
+  border-top:none;border-bottom:none;
+}
+.ticker-inner{
+  display:flex;gap:48px;white-space:nowrap;
+  animation:ticker 20s linear infinite;
+}
+.ticker-item{
+  font-size:12px;font-weight:700;
+  color:rgba(255,255,255,.85);
+  letter-spacing:.04em;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:10px;
+}
+.ticker-sep{opacity:.4;font-size:16px}
+
+/* ── EVENT TYPES ── */
+.event-types{padding:90px 0}
+.section-tag{
+  display:inline-block;
+  font-size:11px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--tr);margin-bottom:14px;
+}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,4vw,44px);
+  font-weight:600;color:var(--ink);
+  line-height:1.15;margin-bottom:14px;
+}
+.section-sub{
+  font-size:15px;color:var(--im);
+  line-height:1.7;max-width:540px;
+}
+.event-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+  gap:12px;
+  margin-top:44px;
+}
+.event-card{
+  background:#fff;border:1.5px solid var(--cr);
+  border-radius:14px;padding:20px 14px;
+  text-align:center;cursor:default;
+  transition:all .25s;
+}
+.event-card:hover{
+  border-color:var(--tr);
+  transform:translateY(-3px);
+  box-shadow:0 8px 24px rgba(184,112,87,.12);
+}
+.event-emoji{font-size:28px;margin-bottom:9px;display:block}
+.event-label{font-size:12px;font-weight:700;color:var(--is)}
+
+/* ── PROFILES ── */
+.profiles{padding:90px 0;background:var(--cr)}
+.profiles-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:20px;margin-top:52px;
+}
+.profile-card{
+  background:#fff;border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 2px 12px rgba(44,37,32,.06);
+  transition:all .25s;
+}
+.profile-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(44,37,32,.12)}
+.profile-top{
+  height:6px;
+}
+.profile-body{padding:26px 24px 28px}
+.profile-icon{
+  width:48px;height:48px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;margin-bottom:14px;
+}
+.profile-type{
+  font-size:11px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;margin-bottom:6px;
+}
+.profile-name{
+  font-family:'Playfair Display',serif;
+  font-size:22px;font-weight:600;color:var(--ink);
+  margin-bottom:8px;
+}
+.profile-desc{font-size:13px;color:var(--im);line-height:1.65;margin-bottom:18px}
+.profile-features{list-style:none;display:flex;flex-direction:column;gap:7px}
+.profile-features li{
+  font-size:12px;color:var(--is);
+  display:flex;align-items:flex-start;gap:8px;
+}
+.profile-features li::before{
+  content:"✓";font-weight:700;
+  flex-shrink:0;margin-top:1px;
+}
+.profile-price{
+  margin-top:20px;padding-top:18px;
+  border-top:1px solid var(--cr);
+  display:flex;align-items:baseline;gap:4px;
+}
+.profile-price-amount{
+  font-family:'Playfair Display',serif;
+  font-size:26px;font-weight:600;
+}
+.profile-price-period{font-size:12px;color:var(--im)}
+.profile-price-free{font-size:13px;color:var(--gn);font-weight:700}
+
+/* ── FEATURES ── */
+.features{padding:90px 0}
+.features-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:16px;margin-top:52px;
+}
+.feature-card{
+  background:#fff;border:1px solid var(--cr);
+  border-radius:14px;padding:24px;
+  transition:all .2s;
+}
+.feature-card:hover{border-color:var(--wm);box-shadow:0 6px 20px rgba(44,37,32,.07)}
+.feature-icon{
+  width:40px;height:40px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;margin-bottom:14px;
+}
+.feature-title{
+  font-family:'Playfair Display',serif;
+  font-size:16px;font-weight:600;color:var(--ink);
+  margin-bottom:6px;
+}
+.feature-desc{font-size:13px;color:var(--im);line-height:1.6}
+.feature-new{
+  display:inline-block;
+  font-size:9px;font-weight:700;
+  background:var(--tr);color:#fff;
+  padding:2px 7px;border-radius:8px;
+  letter-spacing:.06em;text-transform:uppercase;
+  margin-left:7px;vertical-align:middle;
+}
+
+/* ── TESTIMONIALS ── */
+.testimonials{padding:90px 0;background:var(--ink)}
+.testimonials .section-tag{color:var(--tr)}
+.testimonials .section-title{color:#fff}
+.testimonials .section-sub{color:rgba(255,255,255,.5)}
+.testimonials-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:16px;margin-top:52px;
+}
+.testimonial-card{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:16px;padding:24px;
+  transition:all .2s;
+}
+.testimonial-card:hover{background:rgba(255,255,255,.09)}
+.testimonial-stars{color:#C9A84C;font-size:14px;margin-bottom:12px}
+.testimonial-text{
+  font-size:14px;color:rgba(255,255,255,.75);
+  line-height:1.7;font-style:italic;
+  margin-bottom:18px;
+}
+.testimonial-author{display:flex;align-items:center;gap:11px}
+.testimonial-avatar{
+  width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;color:#fff;
+  flex-shrink:0;
+}
+.testimonial-name{font-size:13px;font-weight:700;color:#fff}
+.testimonial-role{font-size:11px;color:rgba(255,255,255,.4)}
+
+/* ── PRICING ── */
+.pricing{padding:90px 0}
+.pricing-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;margin-top:52px;
+  align-items:start;
+}
+.pricing-card{
+  background:#fff;border:1.5px solid var(--cr);
+  border-radius:16px;overflow:hidden;
+  transition:all .2s;
+}
+.pricing-card:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(44,37,32,.1)}
+.pricing-card.popular{
+  border-color:var(--tr);
+  box-shadow:0 0 0 3px rgba(184,112,87,.1);
+}
+.pricing-popular-badge{
+  background:linear-gradient(90deg,var(--tr),var(--tl));
+  color:#fff;text-align:center;
+  font-size:10px;font-weight:700;
+  padding:5px;letter-spacing:.08em;text-transform:uppercase;
+}
+.pricing-body{padding:22px 20px}
+.pricing-profile{
+  font-size:10px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;margin-bottom:5px;
+}
+.pricing-plan{
+  font-family:'Playfair Display',serif;
+  font-size:19px;font-weight:600;color:var(--ink);margin-bottom:12px;
+}
+.pricing-price{
+  display:flex;align-items:baseline;gap:3px;margin-bottom:4px;
+}
+.pricing-amount{
+  font-family:'Playfair Display',serif;
+  font-size:30px;font-weight:600;
+}
+.pricing-period{font-size:12px;color:var(--im)}
+.pricing-desc{font-size:11px;color:var(--im);margin-bottom:16px}
+.pricing-features{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:20px}
+.pricing-features li{font-size:11.5px;color:var(--is);display:flex;gap:7px;align-items:flex-start}
+.pricing-features li::before{content:"✓";font-weight:700;flex-shrink:0;margin-top:1px}
+.pricing-btn{
+  display:block;text-align:center;
+  padding:10px;border-radius:9px;
+  font-size:13px;font-weight:700;
+  text-decoration:none;transition:all .2s;
+}
+.pricing-btn-primary{background:var(--tr);color:#fff}
+.pricing-btn-primary:hover{background:var(--tl)}
+.pricing-btn-ghost{
+  background:transparent;color:var(--tr);
+  border:1.5px solid var(--tr);
+}
+.pricing-btn-ghost:hover{background:var(--tb)}
+
+/* ── CTA SECTION ── */
+.cta-section{
+  padding:100px 0;
+  background:linear-gradient(145deg,rgba(184,112,87,.08),rgba(212,160,160,.08),rgba(122,158,126,.06));
+  position:relative;overflow:hidden;
+}
+.cta-section::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23C4A88215' stroke-width='1'%3E%3Ccircle cx='60' cy='60' r='30'/%3E%3Ccircle cx='60' cy='60' r='20'/%3E%3Cellipse cx='60' cy='40' rx='8' ry='18'/%3E%3Cellipse cx='60' cy='80' rx='8' ry='18'/%3E%3Cellipse cx='40' cy='60' rx='18' ry='8'/%3E%3Cellipse cx='80' cy='60' rx='18' ry='8'/%3E%3C/g%3E%3C/svg%3E") repeat;
+  background-size:120px;opacity:.6;
+}
+.cta-inner{position:relative;z-index:1;text-align:center}
+.cta-title{
+  font-family:'DM Serif Display',serif;
+  font-style:italic;
+  font-size:clamp(34px,5vw,56px);
+  color:var(--ink);line-height:1.1;
+  margin-bottom:16px;
+}
+.cta-sub{
+  font-size:16px;color:var(--im);
+  max-width:480px;margin:0 auto 36px;
+  line-height:1.7;
+}
+/* Email form */
+.email-form{
+  display:flex;gap:10px;
+  max-width:480px;margin:0 auto 16px;
+  flex-wrap:wrap;justify-content:center;
+}
+.email-input{
+  flex:1;min-width:240px;
+  padding:13px 18px;
+  background:#fff;
+  border:1.5px solid var(--wm);
+  border-radius:10px;
+  font-size:14px;color:var(--ink);
+  transition:border-color .2s;
+  font-family:'Lato',sans-serif;
+}
+.email-input:focus{outline:none;border-color:var(--tr);box-shadow:0 0 0 3px rgba(184,112,87,.1)}
+.email-input::placeholder{color:var(--im)}
+.email-submit{
+  background:var(--tr);color:#fff;
+  padding:13px 28px;border-radius:10px;
+  border:none;font-size:14px;font-weight:700;
+  cursor:pointer;transition:all .2s;
+  font-family:'Lato',sans-serif;
+  box-shadow:0 4px 16px rgba(184,112,87,.35);
+  white-space:nowrap;
+}
+.email-submit:hover{background:var(--tl);transform:translateY(-1px);box-shadow:0 6px 22px rgba(184,112,87,.45)}
+.email-note{font-size:11px;color:var(--im);text-align:center}
+.email-note span{color:var(--tr);font-weight:700}
+/* Success state */
+.form-success{
+  display:none;
+  text-align:center;padding:20px;
+  background:rgba(107,174,127,.1);
+  border:1.5px solid rgba(107,174,127,.3);
+  border-radius:12px;
+  max-width:420px;margin:0 auto;
+}
+.form-success.show{display:block}
+.form-success-icon{font-size:32px;margin-bottom:8px}
+.form-success-title{
+  font-family:'Playfair Display',serif;
+  font-size:18px;font-weight:600;color:var(--ink);margin-bottom:4px;
+}
+.form-success-sub{font-size:13px;color:var(--im)}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--ink);
+  padding:48px 0 28px;
+}
+.footer-top{
+  display:flex;justify-content:space-between;
+  align-items:flex-start;flex-wrap:wrap;gap:32px;
+  margin-bottom:36px;
+}
+.footer-brand{}
+.footer-brand-name{
+  font-family:'Playfair Display',serif;
+  font-size:22px;font-weight:600;color:#fff;margin-bottom:7px;
+}
+.footer-tagline{font-size:13px;color:rgba(255,255,255,.4);max-width:240px;line-height:1.6}
+.footer-links{display:flex;gap:48px;flex-wrap:wrap}
+.footer-col-title{
+  font-size:11px;font-weight:700;color:rgba(255,255,255,.5);
+  letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px;
+}
+.footer-col-links{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-col-links a{
+  font-size:13px;color:rgba(255,255,255,.55);
+  text-decoration:none;transition:color .2s;
+}
+.footer-col-links a:hover{color:var(--tr)}
+.footer-bottom{
+  padding-top:24px;
+  border-top:1px solid rgba(255,255,255,.08);
+  display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:12px;
+}
+.footer-copy{font-size:12px;color:rgba(255,255,255,.3)}
+.footer-legal{display:flex;gap:18px}
+.footer-legal a{font-size:12px;color:rgba(255,255,255,.3);text-decoration:none;transition:color .2s}
+.footer-legal a:hover{color:rgba(255,255,255,.6)}
+
+/* ── MOBILE ── */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hero{padding:100px 0 60px}
+  .hero-visual{display:none}
+  .hero-content{max-width:100%}
+  .email-form{flex-direction:column;align-items:stretch}
+  .email-input,.email-submit{width:100%;min-width:unset}
+  .footer-top{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">P</div>
+    <span class="nav-name">Plenno</span>
+  </a>
+  <div class="nav-links">
+    <a href="#profils" class="nav-link">Profils</a>
+    <a href="#fonctionnalites" class="nav-link">Fonctionnalités</a>
+    <a href="#tarifs" class="nav-link">Tarifs</a>
+    <a href="#beta" class="nav-cta">Rejoindre la bêta →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-label">
+        <span class="hero-label-dot"></span>
+        <span class="hero-label-text">Bêta ouverte · Accès gratuit</span>
+      </div>
+      <h1 class="hero-title">
+        Chaque événement<br>
+        mérite d'être<br>
+        <span>inoubliable.</span>
+      </h1>
+      <p class="hero-sub">
+        Plenno centralise chaque étape de vos événements — planification, prestataires, invités, budget, communication — dans un écosystème pensé pour ne jamais avoir à en sortir.
+      </p>
+      <div class="hero-actions">
+        <a href="#beta" class="btn-primary">
+          Rejoindre la bêta gratuitement
+          <span>→</span>
+        </a>
+        <a href="#profils" class="btn-secondary">Voir les profils</a>
+      </div>
+      <div class="hero-social-proof">
+        <div class="hero-avatars">
+          <div class="hero-avatar" style="background:linear-gradient(135deg,#B87057,#C8866E)">S</div>
+          <div class="hero-avatar" style="background:linear-gradient(135deg,#7A9E7E,#8AB08E)">M</div>
+          <div class="hero-avatar" style="background:linear-gradient(135deg,#9B7EC8,#B090D8)">A</div>
+          <div class="hero-avatar" style="background:linear-gradient(135deg,#7A96C4,#8AAAD4)">L</div>
+          <div class="hero-avatar" style="background:linear-gradient(135deg,#C4A882,#D4B892)">P</div>
+        </div>
+        <p class="hero-social-text">
+          <strong>+200 professionnels</strong> déjà inscrits sur la liste bêta
+        </p>
+      </div>
+    </div>
+
+    <!-- Floating UI cards -->
+    <div class="hero-visual">
+      <div class="hero-card hero-card-1" style="margin-left:40px">
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px">
+          <div style="width:32px;height:32px;border-radius:8px;background:rgba(184,112,87,.1);display:flex;align-items:center;justify-content:center;font-size:16px">💍</div>
+          <div>
+            <div style="font-size:12px;font-weight:700;color:#2C2520">Mariage Martin × Dubois</div>
+            <div style="font-size:10px;color:#9A8E87">14 juin 2025 · 180 invités</div>
+          </div>
+          <div style="margin-left:auto;font-size:11px;font-weight:700;color:#6BAE7F">72%</div>
+        </div>
+        <div style="height:4px;background:#EDE7DC;border-radius:4px;overflow:hidden">
+          <div style="height:100%;width:72%;background:linear-gradient(90deg,#B87057,#C8866E);border-radius:4px"></div>
+        </div>
+      </div>
+      <div class="hero-card hero-card-2" style="margin-right:20px">
+        <div style="font-size:10px;color:#9A8E87;margin-bottom:8px;font-weight:700;text-transform:uppercase;letter-spacing:.06em">Invités confirmés</div>
+        <div style="display:flex;gap:14px">
+          <div style="text-align:center">
+            <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:#6BAE7F">145</div>
+            <div style="font-size:10px;color:#9A8E87">Oui</div>
+          </div>
+          <div style="text-align:center">
+            <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:#C4A882">28</div>
+            <div style="font-size:10px;color:#9A8E87">En attente</div>
+          </div>
+          <div style="text-align:center">
+            <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:#C47070">7</div>
+            <div style="font-size:10px;color:#9A8E87">Déclinés</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card hero-card-3" style="margin-left:60px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+          <div style="font-size:12px;font-weight:700;color:#2C2520">Budget mariage</div>
+          <div style="font-size:11px;color:#B87057;font-weight:700">71% utilisé</div>
+        </div>
+        <div style="display:flex;gap:12px;font-size:11px">
+          <div><div style="color:#9A8E87">Total</div><div style="font-weight:700;color:#2C2520">28 000 €</div></div>
+          <div><div style="color:#9A8E87">Dépensé</div><div style="font-weight:700;color:#B87057">19 800 €</div></div>
+          <div><div style="color:#9A8E87">Restant</div><div style="font-weight:700;color:#6BAE7F">8 200 €</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">💍 Mariage<span class="ticker-sep">·</span></span>
+    <span class="ticker-item">✨ Gala<span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🎂 Anniversaire<span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🎤 Conférence<span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🏢 Corporate<span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🎵 Concert<span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🕊 Baptême<span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🎪 Festival<span class="ticker-sep">·</span></span>
+    <span class="ticker-item">💍 Mariage<span class="ticker-sep">·</span></span>
+    <span class="ticker-item">✨ Gala<span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🎂 Anniversaire<span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🎤 Conférence<span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🏢 Corporate<span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🎵 Concert<span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🕊 Baptême<span class="ticker-sep">·</span></span>
+    <span class="ticker-item">🎪 Festival<span class="ticker-sep">·</span></span>
+  </div>
+</div>
+
+<!-- EVENT TYPES -->
+<section class="event-types" id="evenements">
+  <div class="container">
+    <div style="max-width:600px">
+      <p class="section-tag reveal">Tous types d'événements</p>
+      <h2 class="section-title reveal reveal-delay-1">Un outil conçu pour <em style="font-style:italic;color:var(--tr)">chaque occasion</em></h2>
+      <p class="section-sub reveal reveal-delay-2">Du mariage intime au gala d'entreprise de 500 personnes — Plenno s'adapte à votre événement, pas l'inverse.</p>
+    </div>
+    <div class="event-grid reveal reveal-delay-2">
+      <div class="event-card"><span class="event-emoji">💍</span><span class="event-label">Mariage</span></div>
+      <div class="event-card"><span class="event-emoji">✨</span><span class="event-label">Gala & Soirée</span></div>
+      <div class="event-card"><span class="event-emoji">🎂</span><span class="event-label">Anniversaire</span></div>
+      <div class="event-card"><span class="event-emoji">🎤</span><span class="event-label">Conférence</span></div>
+      <div class="event-card"><span class="event-emoji">🏢</span><span class="event-label">Corporate</span></div>
+      <div class="event-card"><span class="event-emoji">🎵</span><span class="event-label">Concert</span></div>
+      <div class="event-card"><span class="event-emoji">🕊</span><span class="event-label">Baptême</span></div>
+      <div class="event-card"><span class="event-emoji">🎪</span><span class="event-label">Festival</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILES -->
+<section class="profiles" id="profils">
+  <div class="container">
+    <div style="max-width:600px">
+      <p class="section-tag reveal">3 profils dédiés</p>
+      <h2 class="section-title reveal reveal-delay-1">Une expérience taillée <em style="font-style:italic;color:var(--tr)">pour vous</em></h2>
+      <p class="section-sub reveal reveal-delay-2">Planificateur, prestataire ou agence B2B — Plenno propose une interface et des fonctionnalités spécifiques à votre rôle.</p>
+    </div>
+    <div class="profiles-grid">
+
+      <!-- Planificateur -->
+      <div class="profile-card reveal reveal-delay-1">
+        <div class="profile-top" style="background:linear-gradient(90deg,#B87057,#D4A0A0)"></div>
+        <div class="profile-body">
+          <div class="profile-icon" style="background:rgba(184,112,87,.1)">🗓</div>
+          <p class="profile-type" style="color:var(--tr)">Planificateur</p>
+          <h3 class="profile-name">J'organise mes événements</h3>
+          <p class="profile-desc">Particuliers et semi-pros qui organisent leurs propres événements et veulent tout centraliser.</p>
+          <ul class="profile-features" style="--check-color:var(--tr)">
+            <li style="color:var(--is)">✓ Dashboard événements & checklist</li>
+            <li style="color:var(--is)">✓ Gestion invités & RSVP en ligne</li>
+            <li style="color:var(--is)">✓ Budget & plan de table</li>
+            <li style="color:var(--is)">✓ Site événement public</li>
+            <li style="color:var(--is)">✓ Catalogue prestataires Plenno</li>
+            <li style="color:var(--is)">✓ Assistant IA événementiel</li>
+          </ul>
+          <div class="profile-price">
+            <span class="profile-price-free">Gratuit</span>
+            <span class="profile-price-period" style="margin-left:6px">· puis dès <strong style="color:var(--tr)">12€/mois</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prestataire -->
+      <div class="profile-card reveal reveal-delay-2">
+        <div class="profile-top" style="background:linear-gradient(90deg,#7A9E7E,#C4A882)"></div>
+        <div class="profile-body">
+          <div class="profile-icon" style="background:rgba(122,158,126,.1)">🎯</div>
+          <p class="profile-type" style="color:var(--sg)">Prestataire</p>
+          <h3 class="profile-name">Je fournis des services</h3>
+          <p class="profile-desc">Photographes, traiteurs, musiciens, décorateurs — développez votre activité événementielle.</p>
+          <ul class="profile-features">
+            <li style="color:var(--is)">✓ Vitrine publique & portfolio</li>
+            <li style="color:var(--is)">✓ Calendrier de disponibilités</li>
+            <li style="color:var(--is)">✓ Devis & factures PDF</li>
+            <li style="color:var(--is)">✓ Gestion des réservations</li>
+            <li style="color:var(--is)">✓ Avis clients vérifiés</li>
+            <li style="color:var(--is)">✓ Visibilité marketplace boostable</li>
+          </ul>
+          <div class="profile-price">
+            <span class="profile-price-free" style="color:var(--sg)">Gratuit</span>
+            <span class="profile-price-period" style="margin-left:6px">· puis dès <strong style="color:var(--sg)">19€/mois</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agence -->
+      <div class="profile-card reveal reveal-delay-3">
+        <div class="profile-top" style="background:linear-gradient(90deg,#9B7EC8,#7A96C4)"></div>
+        <div class="profile-body">
+          <div class="profile-icon" style="background:rgba(155,126,200,.1)">🏢</div>
+          <p class="profile-type" style="color:var(--pu)">Agence B2B</p>
+          <h3 class="profile-name">Je gère pour mes clients</h3>
+          <p class="profile-desc">Agences événementielles et organisateurs pro gérant plusieurs projets et clients simultanément.</p>
+          <ul class="profile-features">
+            <li style="color:var(--is)">✓ Portefeuille multi-projets</li>
+            <li style="color:var(--is)">✓ Pipeline CRM clients</li>
+            <li style="color:var(--is)">✓ Brief & rétroplanning IA</li>
+            <li style="color:var(--is)">✓ Espace client partagé</li>
+            <li style="color:var(--is)">✓ Tableau financier & ROI</li>
+            <li style="color:var(--is)">✓ Satisfaction NPS post-événement</li>
+          </ul>
+          <div class="profile-price">
+            <span class="profile-price-amount" style="color:var(--pu)">49€</span>
+            <span class="profile-price-period">/mois · Sans engagement</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="fonctionnalites">
+  <div class="container">
+    <div style="text-align:center;max-width:600px;margin:0 auto">
+      <p class="section-tag reveal">Fonctionnalités</p>
+      <h2 class="section-title reveal reveal-delay-1">Tout ce dont vous avez besoin, <em style="font-style:italic;color:var(--tr)">rien de superflu</em></h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon" style="background:rgba(184,112,87,.1)">📅</div>
+        <h3 class="feature-title">Agenda & Timeline</h3>
+        <p class="feature-desc">Calendrier interactif, timeline Jour J heure par heure, partageable avec tous vos prestataires.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon" style="background:rgba(122,158,126,.1)">👥</div>
+        <h3 class="feature-title">Invités & RSVP</h3>
+        <p class="feature-desc">Lien RSVP unique, collecte des choix de menu, restrictions alimentaires, plan de table drag & drop.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="feature-icon" style="background:rgba(155,126,200,.1)">✦</div>
+        <h3 class="feature-title">Assistant IA <span class="feature-new">Beta</span></h3>
+        <p class="feature-desc">Propulsé par Claude. Génère des emails, rétroplannings, budgets et réponses à vos devis en français.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon" style="background:rgba(196,168,130,.15)">🔍</div>
+        <h3 class="feature-title">Catalogue prestataires</h3>
+        <p class="feature-desc">Base de prestataires vérifiés Plenno. Invitez vos propres contacts à rejoindre la plateforme.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon" style="background:rgba(184,112,87,.1)">📋</div>
+        <h3 class="feature-title">Devis & Factures PDF</h3>
+        <p class="feature-desc">Création en quelques clics, envoi direct, suivi des statuts, export comptable CSV.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="feature-icon" style="background:rgba(122,158,126,.1)">🌐</div>
+        <h3 class="feature-title">Site événement public</h3>
+        <p class="feature-desc">Page RSVP + programme + infos pratiques avec URL personnalisée. Vos invités adorent.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon" style="background:rgba(122,150,196,.1)">◈</div>
+        <h3 class="feature-title">Pipeline CRM</h3>
+        <p class="feature-desc">Kanban visuel pour suivre chaque prospect, projet et réservation. Vue liste ou kanban.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon" style="background:rgba(155,126,200,.1)">📊</div>
+        <h3 class="feature-title">Analytics & ROI</h3>
+        <p class="feature-desc">Rentabilité par événement, marge, satisfaction client NPS, performance prestataires. <span class="feature-new">Pro</span></p>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="feature-icon" style="background:rgba(201,168,76,.1)">💰</div>
+        <h3 class="feature-title">Budget intelligent</h3>
+        <p class="feature-desc">Suivi en temps réel, alertes dépassement, répartition par catégorie, comparatif budgété / réel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div style="max-width:600px">
+      <p class="section-tag reveal">Ils nous font confiance</p>
+      <h2 class="section-title reveal reveal-delay-1">Ce qu'ils disent de <em style="font-style:italic">Plenno</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Enfin un outil qui centralise vraiment tout. Plus besoin de jongler entre 6 applications différentes pour organiser le mariage de mes clients."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg,#B87057,#C8866E)">S</div>
+          <div>
+            <div class="testimonial-name">Sophie M.</div>
+            <div class="testimonial-role">Wedding Planner — Paris</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Le catalogue prestataires et le système de devis m'ont fait gagner 3h par semaine. L'assistant IA répond à mes emails clients à ma place."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg,#7A9E7E,#8AB08E)">T</div>
+          <div>
+            <div class="testimonial-name">Thomas A.</div>
+            <div class="testimonial-role">Photographe événementiel — Lyon</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-3">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Le pipeline CRM et l'espace client partagé ont transformé notre façon de travailler avec nos clients corporate. On a signé 2 nouveaux contrats grâce à ça."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg,#9B7EC8,#B090D8)">A</div>
+          <div>
+            <div class="testimonial-name">Agence Lumière</div>
+            <div class="testimonial-role">Agence événementielle — Bordeaux</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING TEASER -->
+<section class="pricing" id="tarifs">
+  <div class="container">
+    <div style="text-align:center;max-width:560px;margin:0 auto">
+      <p class="section-tag reveal">Tarifs simples</p>
+      <h2 class="section-title reveal reveal-delay-1">Commencez <em style="font-style:italic;color:var(--tr)">gratuitement</em></h2>
+      <p class="section-sub reveal reveal-delay-2" style="margin:0 auto">Aucune carte bancaire requise. Évoluez selon vos besoins.</p>
+    </div>
+    <div class="pricing-grid reveal reveal-delay-2">
+      <!-- Planificateur -->
+      <div class="pricing-card">
+        <div class="pricing-body">
+          <p class="pricing-profile" style="color:var(--tr)">Planificateur</p>
+          <h3 class="pricing-plan">Gratuit</h3>
+          <div class="pricing-price"><span class="pricing-amount" style="color:var(--im)">0€</span><span class="pricing-period">/mois</span></div>
+          <p class="pricing-desc">Pour découvrir Plenno</p>
+          <ul class="pricing-features">
+            <li>1 événement actif</li>
+            <li>50 invités</li>
+            <li>Checklist & budget</li>
+            <li>Assistant IA 10 msg/mois</li>
+          </ul>
+          <a href="#beta" class="pricing-btn pricing-btn-ghost">Commencer</a>
+        </div>
+      </div>
+      <!-- Solo popular -->
+      <div class="pricing-card popular">
+        <div class="pricing-popular-badge">⭐ Populaire</div>
+        <div class="pricing-body">
+          <p class="pricing-profile" style="color:var(--tr)">Planificateur</p>
+          <h3 class="pricing-plan">Solo</h3>
+          <div class="pricing-price"><span class="pricing-amount" style="color:var(--tr)">12€</span><span class="pricing-period">/mois</span></div>
+          <p class="pricing-desc">Pour l'organisateur passionné</p>
+          <ul class="pricing-features">
+            <li>3 événements actifs</li>
+            <li>200 invités</li>
+            <li>Site RSVP + plan de table</li>
+            <li>Catalogue prestataires</li>
+            <li>Assistant IA 50 msg/mois</li>
+          </ul>
+          <a href="#beta" class="pricing-btn pricing-btn-primary">Essayer 14j gratuit</a>
+        </div>
+      </div>
+      <!-- Prestataire Pro -->
+      <div class="pricing-card">
+        <div class="pricing-body">
+          <p class="pricing-profile" style="color:var(--sg)">Prestataire</p>
+          <h3 class="pricing-plan">Pro</h3>
+          <div class="pricing-price"><span class="pricing-amount" style="color:var(--sg)">19€</span><span class="pricing-period">/mois</span></div>
+          <p class="pricing-desc">Pour le prestataire actif</p>
+          <ul class="pricing-features">
+            <li>Réservations illimitées</li>
+            <li>Vitrine + portfolio complet</li>
+            <li>Devis PDF & facturation</li>
+            <li>Statistiques & analytics</li>
+            <li>Assistant IA illimité</li>
+          </ul>
+          <a href="#beta" class="pricing-btn pricing-btn-ghost" style="border-color:var(--sg);color:var(--sg)">Essayer 14j gratuit</a>
+        </div>
+      </div>
+      <!-- Agence -->
+      <div class="pricing-card">
+        <div class="pricing-body">
+          <p class="pricing-profile" style="color:var(--pu)">Agence B2B</p>
+          <h3 class="pricing-plan">Business</h3>
+          <div class="pricing-price"><span class="pricing-amount" style="color:var(--pu)">89€</span><span class="pricing-period">/mois</span></div>
+          <p class="pricing-desc">Pour l'agence en croissance</p>
+          <ul class="pricing-features">
+            <li>20 projets simultanés</li>
+            <li>5 collaborateurs</li>
+            <li>Espace client dédié</li>
+            <li>Analytics ROI & rentabilité</li>
+            <li>Satisfaction NPS</li>
+          </ul>
+          <a href="#beta" class="pricing-btn pricing-btn-ghost" style="border-color:var(--pu);color:var(--pu)">Essayer 14j gratuit</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / BETA -->
+<section class="cta-section" id="beta">
+  <div class="container">
+    <div class="cta-inner">
+      <p class="section-tag reveal">Accès bêta gratuit</p>
+      <h2 class="cta-title reveal reveal-delay-1">
+        Soyez parmi<br>les premiers.
+      </h2>
+      <p class="cta-sub reveal reveal-delay-2">
+        Accès bêta gratuit 3 mois. Aucune carte bancaire. Aucun engagement. En échange, votre feedback nous aide à construire le meilleur outil événementiel de France.
+      </p>
+      <div class="reveal reveal-delay-3" id="form-wrapper">
+        <form class="email-form" onsubmit="handleSubmit(event)">
+          <input type="email" class="email-input" placeholder="votre@email.fr" required id="email-input">
+          <button type="submit" class="email-submit">Rejoindre la bêta →</button>
+        </form>
+        <p class="email-note" style="margin-top:10px">
+          <span>200+ professionnels</span> déjà inscrits · Lancement prévu Q3 2026
+        </p>
+      </div>
+      <div class="form-success" id="form-success">
+        <div class="form-success-icon">🎉</div>
+        <div class="form-success-title">Vous êtes sur la liste !</div>
+        <p class="form-success-sub">On vous contacte dès l'ouverture de la bêta. Merci pour votre confiance.</p>
+      </div>
+      <!-- Reassurances -->
+      <div class="reveal reveal-delay-4" style="display:flex;gap:28px;justify-content:center;margin-top:36px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--im)">
+          <span style="color:var(--gn);font-weight:700">✓</span> Aucune carte bancaire
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--im)">
+          <span style="color:var(--gn);font-weight:700">✓</span> 3 mois gratuits
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--im)">
+          <span style="color:var(--gn);font-weight:700">✓</span> Sans engagement
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--im)">
+          <span style="color:var(--gn);font-weight:700">✓</span> Données sécurisées
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px">
+          <div style="width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#B87057,#C8866E);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:15px;color:#fff;font-weight:700">P</div>
+          <span class="footer-brand-name">Plenno</span>
+        </div>
+        <p class="footer-tagline">La plateforme événementielle tout-en-un. Du mariage au gala corporate.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <p class="footer-col-title">Produit</p>
+          <ul class="footer-col-links">
+            <li><a href="#profils">Planificateur</a></li>
+            <li><a href="#profils">Prestataire</a></li>
+            <li><a href="#profils">Agence B2B</a></li>
+            <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+            <li><a href="#tarifs">Tarifs</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">Ressources</p>
+          <ul class="footer-col-links">
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Centre d'aide</a></li>
+            <li><a href="#">Devenir partenaire</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Plenno. Tous droits réservés.</p>
+      <div class="footer-legal">
+        <a href="#">CGU</a>
+        <a href="#">Confidentialité</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Form submit
+function handleSubmit(e) {
+  e.preventDefault();
+  const email = document.getElementById('email-input').value;
+  if (!email) return;
+  // Here you'd send to your backend / Google Forms / Mailchimp
+  // For now, show success state
+  document.getElementById('form-wrapper').style.display = 'none';
+  document.getElementById('form-success').classList.add('show');
+  // Optional: send to Google Forms
+  // const formUrl = 'YOUR_GOOGLE_FORM_ACTION_URL';
+  // fetch(formUrl, { method: 'POST', body: new FormData(e.target), mode: 'no-cors' });
+}
+
+// Smooth nav background
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if (window.scrollY > 50) {
+    nav.style.boxShadow = '0 2px 20px rgba(44,37,32,.1)';
+  } else {
+    nav.style.boxShadow = 'none';
+  }
+});
+</script>
+</body>
+</html>
